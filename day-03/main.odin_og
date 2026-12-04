@@ -1,0 +1,76 @@
+package main
+
+import "core:fmt"
+import "core:os"
+import "core:strings"
+
+main :: proc() {
+    // input handling
+    input, err := os.read_entire_file_from_file(os.stdin, context.allocator)
+    if err != nil {
+        fmt.eprintln("failed to read stdin")
+        os.exit(1)
+    }
+    // fmt.println(len(input))
+    // fmt.println(string(input))
+
+    data := strings.split_lines(strings.trim_space(string(input)))
+    w := len(data[0])
+    h := len(data)
+
+    // solution
+
+    counter_hash := 0
+    counter_a := 0
+    counter_b := 0
+
+    dx, dy, i3, j3, i4, j4: int
+    for i in 0 ..< h {
+        for j in 0 ..< w {
+            if data[i][j] == '#' {
+                counter_hash += 1
+                // part a
+                for off in 1 ..< min(h - i, w - j) {
+                    if data[i][j + off] == '#' &&
+                       data[i + off][j] == '#' &&
+                       data[i + off][j + off] == '#' {
+                        counter_a += 1
+                    }
+                }
+                // part b
+                for i2 in i ..< h {
+                    for j2 in j + 1 ..< w {
+                        if data[i2][j2] == '#' {
+                            dx = i2 - i
+                            dy = j2 - j
+
+                            i3 = i2 + dy
+                            j3 = j2 - dx
+
+                            i4 = i3 - dx
+                            j4 = j3 - dy
+
+                            assert(i4 - dy == i)
+                            assert(j4 + dx == j)
+
+                            if 0 <= i3 &&
+                               i3 < h &&
+                               0 <= j3 &&
+                               j3 < w &&
+                               0 <= i4 &&
+                               i4 < h &&
+                               0 <= j4 &&
+                               j4 < w &&
+                               data[i3][j3] == '#' &&
+                               data[i4][j4] == '#' {counter_b += 1}
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    fmt.eprintln("hashes", counter_hash)
+    fmt.println(counter_a)
+    fmt.println(counter_b)
+}
