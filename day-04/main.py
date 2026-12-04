@@ -1,5 +1,9 @@
-data = open(0).read().splitlines()
+from time import perf_counter
 
+start_time = perf_counter()
+
+with open(0) as f:
+    data = f.read().splitlines()
 
 NEUTRAL = "?"
 
@@ -28,3 +32,6 @@ res_b = fewest_instructions("".join(data))
 
 print(res_a)
 print(res_b)
+
+end_time = perf_counter()
+print(f"Took: {(end_time - start_time) * 1000:.2f}ms")

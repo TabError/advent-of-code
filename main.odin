@@ -3,6 +3,7 @@ package main
 import "core:fmt"
 import "core:os"
 import "core:strings"
+import "core:time"
 
 read_input :: proc() -> (s: []string) {
     data, err := os.read_entire_file_from_file(os.stdin, context.allocator)
@@ -14,16 +15,18 @@ read_input :: proc() -> (s: []string) {
 }
 
 main :: proc() {
+    tick := time.tick_now()
+
     // input handling
     data := read_input()
-    fmt.println(len(data))
-    fmt.println(data)
+    fmt.eprintln("Input handling: ", time.tick_lap_time(&tick))
+    fmt.eprintln(len(data))
+    fmt.eprintln(data)
 
     // calculation
-    res_a := 0
-    res_b := 0
-
+    res_a, res_b : int
 
     fmt.println(res_a)
     fmt.println(res_b)
+    fmt.eprintln("Calculation:    ", time.tick_lap_time(&tick))
 }
