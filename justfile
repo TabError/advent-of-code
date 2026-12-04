@@ -8,7 +8,7 @@ setup DAY=TODAY:
     aocd > day-{{ DAY }}/aoc.txt
     curl https://aoc.fg.informatik.uni-goettingen.de/day/{{ TODAY_UNPADDED }}/input > day-{{ DAY }}/fg.txt
 
-solve-all: python odin
+solve-all DAY=TODAY: (python DAY) (odin DAY)
 
 python DAY=TODAY:
     time python day-{{ DAY }}/main.py < day-{{ DAY }}/aoc.txt
