@@ -22,7 +22,7 @@ fewest_instructions :: proc(barcode: string) -> (instructions: int = 0) {
             //     if i % l == start {
             //         if r != '?' {
             //             if cr == 0 do cr = r
-            //             if cr != r do break check
+            //             if cr != r do continue lengths
             //         }
             //     }
             // }
