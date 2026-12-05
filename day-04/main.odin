@@ -18,13 +18,20 @@ fewest_instructions :: proc(barcode: string) -> (instructions: int = 0) {
     for l in 1 ..= len(barcode) {
         check: {
             for start in 0 ..< l {
-                cr: rune // compare rune
-                for r, i in barcode {
-                    if i % l == start {
-                        if r != '?' {
-                            if cr == 0 do cr = r
-                            if cr != r do break check
-                        }
+                // cr: rune // compare rune
+                // for r, i in barcode {
+                //     if i % l == start {
+                //         if r != '?' {
+                //             if cr == 0 do cr = r
+                //             if cr != r do break check
+                //         }
+                //     }
+                // }
+                cb: u8 // compare byte
+                for i: int = start; i < len(barcode); i += l {
+                    if b := barcode[i]; b != '?' {
+                        if cb == 0 do cb = b
+                        if cb != b do break check
                     }
                 }
             }
@@ -52,8 +59,7 @@ main :: proc() {
     fmt.println(res_a)
     fmt.eprintln("Part a:         ", time.tick_lap_time(&tick))
 
-    all := strings.join(data, "")
-    res_b = fewest_instructions(all)
+    res_b = fewest_instructions(strings.join(data, ""))
     fmt.println(res_b)
     fmt.eprintln("Part b:         ", time.tick_lap_time(&tick))
 }

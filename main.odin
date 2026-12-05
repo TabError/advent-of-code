@@ -24,7 +24,7 @@ main :: proc() {
     fmt.eprintln(data)
 
     // calculation
-    res_a, res_b : int
+    res_a, res_b: int
 
     fmt.println(res_a)
     fmt.println(res_b)
