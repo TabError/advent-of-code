@@ -14,9 +14,9 @@ python DAY=TODAY:
     time python day-{{ DAY }}/main.py < day-{{ DAY }}/aoc.txt
 
 python-versions DAY=TODAY:
-    time uv run -p cpython-3.15 day-{{ DAY }}/main.py < day-{{ DAY }}/aoc.txt
-    time uv run -p cpython-3.14 day-{{ DAY }}/main.py < day-{{ DAY }}/aoc.txt
     time uv run -p cpython-3.12 day-{{ DAY }}/main.py < day-{{ DAY }}/aoc.txt
+    time uv run -p cpython-3.14 day-{{ DAY }}/main.py < day-{{ DAY }}/aoc.txt
+    time uv run -p cpython-3.15 day-{{ DAY }}/main.py < day-{{ DAY }}/aoc.txt
     time uv run -p pypy-3.12 day-{{ DAY }}/main.py < day-{{ DAY }}/aoc.txt
 
 # odin-run:

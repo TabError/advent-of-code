@@ -15,24 +15,21 @@ read_input :: proc() -> (s: []string) {
 }
 
 fewest_instructions :: proc(barcode: string) -> (instructions: int = 0) {
-    pat: [dynamic]rune
-    resize(&pat, len(barcode))
-    for l in 1 ..< len(barcode) {
-        clear(&pat)
-        resize(&pat, l)
-
-        fits := true
-        for c, i in barcode {
-            if c != '?' {
-                if pat[i % l] == 0 {
-                    pat[i % l] = c
-                } else if pat[i % l] != c {
-                    fits = false
-                    break
+    for l in 1 ..= len(barcode) {
+        check: {
+            for start in 0 ..< l {
+                cr: rune // compare rune
+                for r, i in barcode {
+                    if i % l == start {
+                        if r != '?' {
+                            if cr == 0 do cr = r
+                            if cr != r do break check
+                        }
+                    }
                 }
             }
+            return l
         }
-        if fits {return l}
     }
     return len(barcode)
 }
@@ -42,20 +39,21 @@ main :: proc() {
 
     // input handling
     data := read_input()
-    fmt.eprintln("Input handling: ",time.tick_lap_time(&tick))
+    fmt.eprintln("Input handling: ", time.tick_lap_time(&tick))
     // fmt.println(len(data))
     // fmt.println(data)
 
     // calculation
-    res_a, res_b : int
+    res_a, res_b: int
 
     for line in data {
         res_a += fewest_instructions(line)
     }
     fmt.println(res_a)
-    fmt.eprintln("Part a:         ",time.tick_lap_time(&tick))
+    fmt.eprintln("Part a:         ", time.tick_lap_time(&tick))
 
-    res_b = fewest_instructions(strings.join(data, ""))
+    all := strings.join(data, "")
+    res_b = fewest_instructions(all)
     fmt.println(res_b)
-    fmt.eprintln("Part b:         ",time.tick_lap_time(&tick))
+    fmt.eprintln("Part b:         ", time.tick_lap_time(&tick))
 }
