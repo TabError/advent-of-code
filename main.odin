@@ -19,9 +19,9 @@ main :: proc() {
 
     // input handling
     data := read_input()
-    fmt.eprintln("Input handling: ", time.tick_lap_time(&tick))
     fmt.eprintln(len(data))
     fmt.eprintln(data)
+    fmt.eprintln("Input handling: ", time.tick_lap_time(&tick))
 
     // calculation
     res_a, res_b: int

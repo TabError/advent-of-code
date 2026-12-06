@@ -24,4 +24,8 @@ python-versions DAY=TODAY:
 
 odin DAY=TODAY:
     odin build day-{{ DAY }}
-    time ./day-{{ DAY }}.bin < day-{{ DAY }}/aoc.txt
+    ./day-{{ DAY }}.bin < day-{{ DAY }}/aoc.txt
+
+odin-speed DAY=TODAY:
+    odin build -o:speed day-{{ DAY }}
+    ./day-{{ DAY }}.bin < day-{{ DAY }}/aoc.txt
