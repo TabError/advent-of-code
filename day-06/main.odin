@@ -1,6 +1,5 @@
 package main
 
-// import ba "core:container/bit_array"
 import "core:fmt"
 import "core:math"
 import "core:os"
@@ -20,7 +19,6 @@ MAX_EXPECTED_ROWS :: 50
 MAX_EXPECTED_NUMS :: MAX_EXPECTED_ROWS * MAX_EXPECTED_ROWS
 ADJ: [MAX_EXPECTED_NUMS][dynamic; 4]int
 GRID: [MAX_EXPECTED_ROWS][dynamic; MAX_EXPECTED_ROWS]int
-// NODE_SET :: bit_set[0 ..< MAX_EXPECTED_NUMS;[40]u64] // bit_approach
 USED: [MAX_EXPECTED_NUMS]bool
 
 RC1: Coord : {47, 30}
@@ -96,17 +94,13 @@ main :: proc() {
     // bit_set? :: does not work atm https://github.com/odin-lang/Odin/issues/8152
     // bool array :: works
 
-    // used := ba.create(MAX_EXPECTED_NUMS)
-
     for line in data {
         line := line
         k_str := strings.split_iterator(&line, "-") or_else panic("")
         k := strconv.parse_int(k_str) or_else panic("")
-        // ba.unsafe_set(used, k)
         USED[k] = true
         for v_str in strings.split_iterator(&line, ",") {
             v := strconv.parse_int(v_str) or_else panic("")
-            // ba.unsafe_set(used, v)
             USED[v] = true
             append(&ADJ[k], v)
             append(&ADJ[v], k)
@@ -118,32 +112,24 @@ main :: proc() {
 
     /// [Calculation]
     num_nodes: int = 0
-    // bait := ba.make_iterator(used)
-    // for i in ba.iterate_by_set(&bait) do num_nodes += 1
     for v in USED do if v do num_nodes += 1
     num_rows: int = cast(int)math.sqrt(cast(f64)num_nodes)
     assert(num_rows * num_rows == num_nodes)
 
     corners: [dynamic; 4]int
-    // bait = ba.make_iterator(used)
-    // for n in ba.iterate_by_set(&bait) do if len(ADJ[n]) == 2 do append(&corners, n)
     for n, i in USED do if n do if len(ADJ[i]) == 2 do append(&corners, i)
     a: int = pop(&corners)
 
     /// 1) first row
-    // ba.clear(used)
     for n, i in USED do USED[i] = false
     append(&GRID[0], a)
-    // ba.unsafe_set(used, a)
     USED[a] = true
     for i in 1 ..< num_rows {
         min_v: int
         min_nb := 5
         for v in ADJ[a] {
-            // if ba.unsafe_get(used, v) do continue
             if USED[v] do continue
             unused_nb := 0
-            // for nb in ADJ[v] do if !ba.unsafe_get(used, nb) do unused_nb += 1
             for nb in ADJ[v] do if !USED[nb] do unused_nb += 1
             if unused_nb < min_nb {
                 min_nb = unused_nb
@@ -151,7 +137,6 @@ main :: proc() {
             }
         }
         append(&GRID[0], min_v)
-        // ba.unsafe_set(used, min_v)
         USED[min_v] = true
         a = min_v
     }
@@ -161,10 +146,8 @@ main :: proc() {
     for i in 1 ..< num_rows {
         for v in GRID[i - 1] {
             for nb in ADJ[v] {
-                // if !ba.unsafe_get(used, nb) {
                 if !USED[nb] {
                     append(&GRID[i], nb)
-                    // ba.unsafe_set(used, nb)
                     USED[nb] = true
                 }
             }
@@ -215,9 +198,9 @@ main :: proc() {
     } else do fmt.eprintln("No y-Reflect!")
     assert(all(coord_axis_y_correct, rcda, cda, rcdb, cdb, rcdc, cdc))
 
-    c2026 := find_coords(2026, num_rows) or_else panic("")
-    c1 := find_coords(1, num_rows) or_else panic("")
-    cdr := dist_coords(c1, RC1)
+    c2026: Coord = find_coords(2026, num_rows) or_else panic("")
+    c1: Coord = find_coords(1, num_rows) or_else panic("")
+    cdr: CoordDiff = dist_coords(c1, RC1)
     RC2026: Coord = {c2026.x + cdr.x, c2026.y + cdr.y}
     fmt.printfln("{:d},{:d}", RC2026.x, RC2026.y)
     fmt.eprintln("Calculation 2:  ", time.tick_lap_time(&tick))
