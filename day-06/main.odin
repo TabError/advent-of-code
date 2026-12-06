@@ -182,7 +182,7 @@ main :: proc() {
     if all(coord_axis_x_reflect_ok, rcda, cda, rcdb, cdb, rcdc, cdc) {
         fmt.eprintln("x-Reflect!")
         // do reflect logic
-        slice.reverse(GRID[:])
+        slice.reverse(GRID[:num_rows])
         // update coordinates and their diffs
         cda, cdb, cdc = current_dists(num_rows)
     } else do fmt.eprintln("No x-Reflect!")
