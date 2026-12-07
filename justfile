@@ -27,5 +27,5 @@ odin DAY=TODAY:
     ./day-{{ DAY }}.bin < day-{{ DAY }}/aoc.txt
 
 odin-speed DAY=TODAY:
-    odin build -o:speed day-{{ DAY }}
+    odin build -o:speed -define:DEV=false day-{{ DAY }}
     ./day-{{ DAY }}.bin < day-{{ DAY }}/aoc.txt
