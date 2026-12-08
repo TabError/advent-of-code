@@ -7,6 +7,8 @@ setup DAY=TODAY:
     mkdir -p {{ TOYEAR }}/{{ DAY }}
     aocd {{ DAY }} > {{ TOYEAR }}/{{ DAY }}/aoc.txt
     curl https://aoc.fg.informatik.uni-goettingen.de/day/$((10#{{ DAY }}))/input > {{ TOYEAR }}/{{ DAY }}/fg.txt
+    -test ! -f {{ TOYEAR }}/{{ DAY }}/main.py && cp ./templates/main.py {{ TOYEAR }}/{{ DAY }}
+    -test ! -f {{ TOYEAR }}/{{ DAY }}/main.odin && cp ./templates/main.odin {{ TOYEAR }}/{{ DAY }}
 
 solve-all DAY=TODAY: (python DAY) (odin DAY)
 
