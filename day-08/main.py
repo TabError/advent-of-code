@@ -65,12 +65,10 @@ def solve_v3(word: str, start: int, length: int):
         n -= len(word)
 
         idx = bisect_left(starting_ids, True, key=lambda x: x > n)
-        assert n < starting_ids[idx]
-        assert n >= starting_ids[idx - 1]
-        i = idx - 1
-
-        rem = n - starting_ids[i]
-        return char_at(i + i - rem)
+        idx -= 1
+        assert starting_ids[idx] <= n < starting_ids[idx + 1], "binary search failed"
+        rem = n - starting_ids[idx]
+        return char_at(idx + idx - rem)
 
     def char_seq(s, l):
         return "".join(char_at(e) for e in range(s, s + l))
