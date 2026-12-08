@@ -1,28 +1,26 @@
 set default-list
 
 TODAY := shell("TZ=EST date +%d")
+TOYEAR := shell("TZ=EST date +%Y")
 
 setup DAY=TODAY:
-    mkdir -p day-{{ DAY }}
-    aocd {{ DAY }} > day-{{ DAY }}/aoc.txt
-    curl https://aoc.fg.informatik.uni-goettingen.de/day/$((10#{{ DAY }}))/input > day-{{ DAY }}/fg.txt
+    mkdir -p {{ TOYEAR }}/{{ DAY }}
+    aocd {{ DAY }} > {{ TOYEAR }}/{{ DAY }}/aoc.txt
+    curl https://aoc.fg.informatik.uni-goettingen.de/day/$((10#{{ DAY }}))/input > {{ TOYEAR }}/{{ DAY }}/fg.txt
 
 solve-all DAY=TODAY: (python DAY) (odin DAY)
 
-python DAY=TODAY:
-    time python day-{{ DAY }}/main.py < day-{{ DAY }}/aoc.txt
+python DAY=TODAY YEAR=TOYEAR:
+    cd {{ YEAR }}/{{ DAY }} && time python main.py < aoc.txt
 
-python-versions DAY=TODAY:
-    time uv run -p cpython-3.12 day-{{ DAY }}/main.py < day-{{ DAY }}/aoc.txt
-    time uv run -p cpython-3.14 day-{{ DAY }}/main.py < day-{{ DAY }}/aoc.txt
-    time uv run -p cpython-3.15 day-{{ DAY }}/main.py < day-{{ DAY }}/aoc.txt
-    time uv run -p pypy-3.12 day-{{ DAY }}/main.py < day-{{ DAY }}/aoc.txt
+python-versions DAY=TODAY YEAR=TOYEAR:
+    cd {{ YEAR }}/{{ DAY }} && time uv run -p cpython-3.12 main.py < aoc.txt
+    cd {{ YEAR }}/{{ DAY }} && time uv run -p cpython-3.14 main.py < aoc.txt
+    cd {{ YEAR }}/{{ DAY }} && time uv run -p cpython-3.15 main.py < aoc.txt
+    cd {{ YEAR }}/{{ DAY }} && time uv run -p pypy-3.12 main.py < aoc.txt
 
-# odin-run:
-#     time odin run {{ TODAY_DIR }} < {{ TODAY_DIR }}/aoc.txt
+odin DAY=TODAY YEAR=TOYEAR:
+    cd {{ YEAR }}/{{ DAY }} && odin run . -- < aoc.txt
 
-odin DAY=TODAY:
-    odin run day-{{ DAY }} -- <  day-{{ DAY }}/aoc.txt
-
-odin-speed DAY=TODAY:
-    odin run day-{{ DAY }} -o:speed -- <  day-{{ DAY }}/aoc.txt
+odin-speed DAY=TODAY YEAR=TOYEAR:
+    cd {{ YEAR }}/{{ DAY }} && odin run . -o:speed -- < aoc.txt
