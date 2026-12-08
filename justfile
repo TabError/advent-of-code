@@ -1,12 +1,11 @@
 set default-list
 
 TODAY := shell("TZ=EST date +%d")
-TODAY_UNPADDED := shell("TZ=EST date +%-d")
 
 setup DAY=TODAY:
     mkdir -p day-{{ DAY }}
-    aocd > day-{{ DAY }}/aoc.txt
-    curl https://aoc.fg.informatik.uni-goettingen.de/day/{{ TODAY_UNPADDED }}/input > day-{{ DAY }}/fg.txt
+    aocd {{ DAY }} > day-{{ DAY }}/aoc.txt
+    curl https://aoc.fg.informatik.uni-goettingen.de/day/$((10#{{ DAY }}))/input > day-{{ DAY }}/fg.txt
 
 solve-all DAY=TODAY: (python DAY) (odin DAY)
 
