@@ -1,1 +1,5 @@
+# input files
+*.txt
+
+# some odin compilations
 *.bin
