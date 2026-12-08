@@ -1,8 +1,8 @@
 package main
 
+import "core:bytes"
 import "core:fmt"
 import "core:os"
-import "core:strings"
 import "core:time"
 
 /// The DEV flag decides the control flow in this program.
@@ -51,44 +51,50 @@ main :: proc() {
     }
 }
 
-fewest_instructions :: proc(barcode: string) -> (instructions: int = 0) {
-    lengths: for l in 1 ..= len(barcode) {
-        for start in 0 ..< l {
-            // cr: rune // compare rune
-            // for r, i in barcode {
-            //     if i % l == start {
-            //         if r != '?' {
-            //             if cr == 0 do cr = r
-            //             if cr != r do continue lengths
-            //         }
-            //     }
-            // }
-            cb: u8 // compare byte
-            for i: int = start; i < len(barcode); i += l {
-                if b := barcode[i]; b != '?' {
-                    if cb == 0 do cb = b
-                    if cb != b do continue lengths
-                }
-            }
-        }
-        return l
-    }
-    return len(barcode)
-}
-
 solve :: proc(input: []byte) -> (res_a: RESULT_TYPE_1, res_b: RESULT_TYPE_2) {
     when DEV do tick := time.tick_now()
 
+    fewest_instructions :: proc(barcode: []byte) -> int {
+        lengths: for l in 1 ..< len(barcode) {
+            for start in 0 ..< l {
+                cb: u8 = 0 // compare byte
+                for i := start; i < len(barcode); i += l {
+                    if b := barcode[i]; b != '?' {
+                        if cb == 0 do cb = b
+                        if cb != b do continue lengths
+                    }
+                }
+            }
+            return l
+        }
+        return len(barcode)
+    }
+
     /// Input handling
-    data := strings.split_lines(strings.trim_space(string(input)))
+    // ... nothing to handle ...
     when DEV do fmt.eprintln("Input handling: ", time.tick_lap_time(&tick))
 
     /// Part 1
-    for line in data do res_a += fewest_instructions(line)
+    rem := input[:]
+    for {
+        idx := bytes.index_byte(rem, '\n')
+        if idx == -1 do break
+        res_a += fewest_instructions(rem[:idx])
+        rem = rem[idx + 1:]
+    }
     when DEV do fmt.eprintln("Calculation 1:  ", time.tick_lap_time(&tick))
 
     /// Part 2
-    res_b = fewest_instructions(strings.join(data, ""))
+    // remove new lines
+    whole: [25_000]byte
+    to: int
+    for from := 0; from < len(input); from += 1 {
+        if input[from] != '\n' {
+            whole[to] = input[from]
+            to += 1
+        }
+    }
+    res_b = fewest_instructions(whole[:to])
     when DEV do fmt.eprintln("Calculation 2:  ", time.tick_lap_time(&tick))
 
     return res_a, res_b
