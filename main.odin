@@ -5,7 +5,11 @@ import "core:os"
 import "core:strings"
 import "core:time"
 
-DEV :: #config(DEV, true)
+/// The DEV flag decides the control flow in this program.
+DEV :: #config(DEV, ODIN_OPTIMIZATION_MODE < .Size)
+/// 'odin run .' will just run the solve proc once.
+/// 'odin run . -o:speed' will compile in an optimized mode and run the benchmark.
+/// 'odin run . -o:speed -define:DEV=true' will compile optimized but run solve only once.
 
 WARMUP :: 1_000
 RUNS :: 5_000
