@@ -20,13 +20,10 @@ def solve(data: str):
             continue
 
         possibles = set("FJL7-|")
-        # towards, waywards = 0, 0
         if i == 0 or grid[i - 1][j] in "LJ-#":
             possibles -= set("LJ|")
-            # towards += 1
         elif grid[i - 1][j] in "F7|":
             possibles -= set("F7-")
-            # waywards += 1
         else:
             assert grid[i - 1][j] == "."
 
