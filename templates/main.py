@@ -1,7 +1,7 @@
 def solve(data: str):
     # lines = data.splitlines()
 
-    return 0
+    print(0)
 
 
 def main():
